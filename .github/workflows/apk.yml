@@ -1,5 +1,7 @@
 name: APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,7 +16,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle -p android assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: AndroidMonitor-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk AndroidMonitor.apk
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f AndroidMonitor.apk
+          git commit -m "APK"
+          git pull --rebase --autostash
+          git push
