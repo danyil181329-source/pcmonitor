@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Мои мониторы</title>
+<meta name="claude:search" content="Страница проектов «Андроид Монитор» и «Монитор ПК» со ссылками на скачивание. Оформлена как лист миллиметровки с самописцем и штампом.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@700&family=PT+Sans:wght@400;700&family=Caveat:wght@600&display=swap">
+<style>
+/* лист миллиметровки: самописец, две записи списком, штамп */
+:root{--paper:#eef3ee;--grid:#9fc3b055;--ink:#14213d;--pen:#1d46c8;--red:#c8321e;color-scheme:light}
+body{background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/16px 16px;color:var(--ink);font:17px/1.55 "PT Sans",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/16px 16px}
+main{position:relative;max-width:600px;margin:auto;padding-block:32px 48px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(46px,15vw,82px)/.95 "PT Sans Narrow",sans-serif;text-transform:uppercase;margin:0}
+.note{font:600 23px/1.25 Caveat,cursive;color:var(--pen);margin:10px 0 0;transform:rotate(-1.5deg)}
+canvas{display:block;width:100%;height:120px;margin:24px 0;border-block:2px solid var(--ink)}
+section{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:40px}
+h2{font:700 32px/1.1 "PT Sans Narrow",sans-serif;margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--pen);text-underline-offset:4px}
+a.get{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:15px 18px;box-shadow:5px 5px 0 var(--pen);margin:16px 5px 14px 0;transition:transform .12s,box-shadow .12s}
+a.get b{font-size:22px;transition:transform .2s}
+a.get:hover b{transform:translateY(4px)}
+a.get:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--pen)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.stamp{display:inline-block;border:4px double var(--red);color:var(--red);font:700 30px "PT Sans Narrow",sans-serif;text-transform:uppercase;padding:4px 18px;margin:0 0 16px;transform:rotate(-7deg);animation:stamp .45s 1.2s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes stamp{from{transform:rotate(6deg) scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<h1>Мои<br>мониторы</h1>
+<p class="note">хотел видеть, чем заняты телефон и комп. вот что получилось ↓</p>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section>
+<h2>Андроид Монитор</h2>
+<p>Ставится на телефон. Показывает память, частоты процессора, батарею, датчики и сеть, рисует графики.</p>
+<a class="get" href="https://github.com/danyil181329-source/pcmonitor/raw/main/AndroidMonitor.apk">Скачать APK <b aria-hidden="true">↓</b></a>
+<a href="https://github.com/danyil181329-source/pcmonitor/raw/main/AndroidMonitor.zip">исходники архивом</a>
+</section>
+
+<section>
+<h2>Монитор ПК</h2>
+<p>Следит за компьютером с Windows прямо с телефона, по домашнему Wi-Fi. Внутри архива есть инструкция.</p>
+<a class="get" href="https://github.com/danyil181329-source/pcmonitor/raw/main/PC-Monitor.zip">Скачать архив <b aria-hidden="true">↓</b></a>
+</section>
+
+<div class="stamp">Без вирусов</div>
+<p>Рекламы и слежки тоже нет. Код открыт, а если сомневаетесь, прогоните файл через <a href="https://www.virustotal.com/">VirusTotal</a>.</p>
+<p><a href="https://github.com/danyil181329-source/pcmonitor">всё лежит на GitHub</a></p>
+</main>
+<script>
+// самописец: перо пишет справа, лента уезжает влево
+const c=document.getElementById('c'),x=c.getContext('2d'),pts=[];let v=60;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function next(){v+=(Math.random()-.5)*16+(60-v)*.06;if(Math.random()<.02)v-=40;v=Math.max(8,Math.min(108,v));pts.push(v)}
+for(let i=0;i<300;i++)next();
+function draw(){
+const w=c.clientWidth,d=devicePixelRatio||1;c.width=w*d;c.height=120*d;x.scale(d,d);
+x.strokeStyle='#1d46c8';x.lineWidth=1.8;x.lineJoin='round';x.beginPath();
+const n=Math.ceil(w/3),s=pts.slice(-n);s.forEach((y,i)=>x.lineTo(w-10-(s.length-1-i)*3,y));x.stroke();
+x.fillStyle='#c8321e';x.beginPath();x.arc(w-10,s[s.length-1],5,0,7);x.fill()}
+draw();
+if(!still)setInterval(()=>{next();pts.shift();draw()},60);
+</script>
+</html>
